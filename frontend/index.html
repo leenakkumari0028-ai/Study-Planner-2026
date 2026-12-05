@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — Exam Priority Scoring</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SP</div>
+        <div>
+          <h1>Study Planner &amp; Exam Priority Scorer</h1>
+          <p class="subtitle">2026CSAE100 • Computational Thinking &amp; Programming • Modular Python + Web UI</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="resetSampleBtn" class="btn btn-secondary" type="button">Restore Sample Data</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Summary KPI Row -->
+    <section class="kpi-grid" aria-label="Study Overview Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Active Subjects</span>
+        <strong class="kpi-value" id="kpiSubjects">0</strong>
+        <span class="kpi-note">Tracked in CSV store</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Top Priority Subject</span>
+        <strong class="kpi-value kpi-accent" id="kpiTopSubject">—</strong>
+        <span class="kpi-note" id="kpiTopScore">Score: —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Studied / Target Hours</span>
+        <strong class="kpi-value" id="kpiHours">0 / 0 h</strong>
+        <span class="kpi-note" id="kpiCompletion">0% overall readiness</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Today's Study Plan</span>
+        <strong class="kpi-value" id="kpiPlannedToday">0 h</strong>
+        <span class="kpi-note">Allocated across priorities</span>
+      </article>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="plannerTab" type="button">1. Planner &amp; Schedule</button>
+      <button class="tab-btn" data-tab="progressTab" type="button">2. Progress &amp; Insights (EL-7)</button>
+      <button class="tab-btn" data-tab="logicTab" type="button">3. Algorithms &amp; Decision Tree (EL-4/5)</button>
+    </nav>
+
+    <!-- TAB 1: PLANNER & SCHEDULE -->
+    <section id="plannerTab" class="tab-panel active">
+      <div class="two-col-grid">
+        <!-- Left Column: Input Controls -->
+        <div class="stack-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Daily Study Budget</h2>
+              <span class="module-tag">Module 4: Scheduler</span>
+            </div>
+            <form id="budgetForm" class="form-grid">
+              <div class="field">
+                <label for="availableHoursInput">Available Study Hours Today</label>
+                <input id="availableHoursInput" type="number" min="0.5" max="16" step="0.5" value="6" required />
+              </div>
+              <div class="field">
+                <label for="startTimeInput">Study Start Time</label>
+                <input id="startTimeInput" type="time" value="09:00" required />
+              </div>
+              <button type="submit" class="btn btn-primary full-width">Recalculate Priority &amp; Schedule</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Add New Subject</h2>
+              <span class="module-tag">Module 1: Subject Data</span>
+            </div>
+            <form id="addSubjectForm" class="form-grid">
+              <div class="field full-span">
+                <label for="subjectName">Subject Name</label>
+                <input id="subjectName" type="text" placeholder="e.g., Operating Systems" required />
+              </div>
+              <div class="field">
+                <label for="examDate">Exam Date</label>
+                <input id="examDate" type="date" required />
+              </div>
+              <div class="field">
+                <label for="difficulty">Difficulty (1 = Easy, 5 = Hard)</label>
+                <select id="difficulty">
+                  <option value="1">1 - Very Easy</option>
+                  <option value="2">2 - Easy</option>
+                  <option value="3" selected>3 - Moderate</option>
+                  <option value="4">4 - Hard</option>
+                  <option value="5">5 - Very Hard</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hoursStudied">Hours Already Studied</label>
+                <input id="hoursStudied" type="number" min="0" step="0.5" value="0" required />
+              </div>
+              <div class="field">
+                <label for="targetHours">Target Prep Hours</label>
+                <input id="targetHours" type="number" min="1" step="0.5" value="12" required />
+              </div>
+              <button type="submit" class="btn btn-primary full-width">Add Subject</button>
+            </form>
+            <div id="formFeedback" class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Priority Ranking & Today's Schedule -->
+        <div class="stack-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Exam Priority Ranking</h2>
+              <span class="module-tag">Modules 2 &amp; 3: Scoring &amp; Ranking</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Subject</th>
+                    <th>Days Left</th>
+                    <th>Difficulty</th>
+                    <th>Studied / Target</th>
+                    <th>Score Breakdown</th>
+                    <th>Priority</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rankingTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recommended Daily Study Schedule</h2>
+              <span class="module-tag">15-min breaks included</span>
+            </div>
+            <div id="scheduleTimeline" class="timeline-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Day Forecast Strip -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <h2>5-Day Dynamic Schedule Forecast</h2>
+          <span class="module-tag">Auto-adjusts as exam urgency rises</span>
+        </div>
+        <div id="weeklyForecast" class="forecast-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROGRESS & INSIGHTS -->
+    <section id="progressTab" class="tab-panel">
+      <div class="two-col-equal">
+        <div class="card">
+          <div class="card-header">
+            <h2>Priority Score Comparison</h2>
+            <span class="module-tag">Module 5: Visual Analytics</span>
+          </div>
+          <div id="priorityChartBox" class="svg-chart-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Target vs Actual Studied Hours</h2>
+            <span class="module-tag">Progress Gap Analysis</span>
+          </div>
+          <div id="hoursChartBox" class="svg-chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <h2>Progress Summary &amp; EL Activity 7 Insights</h2>
+          <span class="module-tag">Data Interpretation</span>
+        </div>
+        <ul id="insightsList" class="insights-list"></ul>
+        <div class="table-wrap mt-16">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Studied</th>
+                <th>Target</th>
+                <th>Remaining</th>
+                <th>Completion %</th>
+                <th>Today Planned</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="progressTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALGORITHMS & DECISION TREE -->
+    <section id="logicTab" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>EL Activity 4: Ranking Strategy Comparison</h2>
+          <span class="module-tag">Module 3: Card Sorting Justification</span>
+        </div>
+        <p class="helper-text">
+          Comparing our Weighted Multi-Factor Ranking (50% Urgency + 30% Difficulty + 20% Progress Gap) against simpler greedy strategies on your current subjects:
+        </p>
+        <div id="strategyGrid" class="strategy-grid"></div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="card-header">
+          <h2>EL Activity 5: Decision Tree Classification Rules</h2>
+          <span class="module-tag">Module 2: Nested Control Logic</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Primary Condition (Days Left)</th>
+                <th>Secondary Branch</th>
+                <th>Assigned Level</th>
+                <th>Scheduling Action</th>
+              </tr>
+            </thead>
+            <tbody id="rulesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Bennett University • School of CSET • Course 2026CSAE100 (Computational Thinking &amp; Programming)
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

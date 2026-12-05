@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Milestone 2 Project Report — Study Planner with Exam Priority Scoring</title>
+  <style>
+    @page { size: A4; margin: 14mm 15mm 15mm 15mm; }
+    body { font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; line-height: 1.45; font-size: 10pt; margin: 0; }
+    .title-block {
+      text-align: center;
+      border: 2px solid #1e1b4b;
+      border-radius: 10px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 45%);
+    }
+    .uni { font-size: 15pt; font-weight: 800; color: #1e1b4b; letter-spacing: 0.03em; }
+    .school { font-size: 11.5pt; font-weight: 600; color: #312e81; margin-top: 3px; }
+    .course { font-size: 10.5pt; color: #334155; margin-top: 4px; }
+    .report-label {
+      display: inline-block;
+      margin: 14px 0 8px;
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10pt;
+      letter-spacing: 0.05em;
+    }
+    .project-title { font-size: 17pt; font-weight: 800; color: #0f172a; margin: 6px 0 4px; }
+    h2 {
+      color: #1e1b4b;
+      border-bottom: 2px solid #4338ca;
+      padding-bottom: 4px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 13pt;
+      page-break-after: avoid;
+    }
+    h3 { color: #312e81; margin: 12px 0 6px; font-size: 11pt; page-break-after: avoid; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9.4pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: #eef2ff; color: #1e1b4b; font-weight: 700; }
+    code, pre {
+      font-family: Consolas, monospace;
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    code { padding: 1px 4px; font-size: 9pt; }
+    pre {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 8.8pt;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+      text-align: center;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+    }
+    .screenshot-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px 0 16px;
+      background: #f8fafc;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .screenshot-box img {
+      max-width: 100%;
+      max-height: 410px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .caption { font-size: 9pt; color: #475569; margin-top: 6px; font-weight: 600; }
+    .el-badge {
+      display: inline-block;
+      background: #4338ca;
+      color: #ffffff;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      page-break-inside: avoid;
+    }
+    .declaration {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-style: italic;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+    ul, ol { margin: 6px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <!-- COVER / HEADER -->
+  <div class="title-block">
+    <div class="uni">BENNETT UNIVERSITY</div>
+    <div class="school">School of Computer Science Engineering and Technology</div>
+    <div class="course">Computational Thinking and Programming • Course Code: <strong>2026CSAE100</strong></div>
+    <div class="report-label">PYTHON PROJECT REPORT (MILESTONE 2)</div>
+    <div class="project-title">Study Planner with Exam Priority Scoring</div>
+    <div class="course">Academic Year: 2026–27</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Team Role</th>
+        <th>Student Name</th>
+        <th>Enrollment Number</th>
+        <th>Batch / Section</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Member 1</strong> (Subject Data &amp; OOP)</td><td>[Student Name 1]</td><td>[Enrollment No. 1]</td><td>[Batch / Section]</td></tr>
+      <tr><td><strong>Member 2</strong> (Priority Scoring &amp; Decision Tree)</td><td>[Student Name 2]</td><td>[Enrollment No. 2]</td><td>[Batch / Section]</td></tr>
+      <tr><td><strong>Member 3</strong> (Subject Ranking &amp; Comparison)</td><td>[Student Name 3]</td><td>[Enrollment No. 3]</td><td>[Batch / Section]</td></tr>
+      <tr><td><strong>Member 4</strong> (Study Schedule Allocation)</td><td>[Student Name 4]</td><td>[Enrollment No. 4]</td><td>[Batch / Section]</td></tr>
+      <tr><td><strong>Member 5</strong> (Progress Analytics &amp; Web UI)</td><td>[Student Name 5]</td><td>[Enrollment No. 5]</td><td>[Batch / Section]</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 1. PROBLEM STATEMENT -->
+  <h2>1. Problem Statement</h2>
+  <p>
+    <strong>What is the problem?</strong> During examination periods, students simultaneously manage multiple subjects with different exam dates, varying difficulty levels, and unequal preparation progress. Without a structured prioritization method, students often spend excessive time on easier or distant subjects while neglecting urgent, high-difficulty courses.
+  </p>
+  <p>
+    <strong>Who faces this problem?</strong> University and school students preparing for multiple concurrent examinations under limited daily study hours.
+  </p>
+  <p>
+    <strong>Why is it useful to solve?</strong> Automating priority scoring and daily time allocation eliminates guesswork, reduces last-minute cramming, balances effort across subjects based on objective urgency and readiness, and provides clear visual feedback on preparation progress.
+  </p>
+
+  <!-- 2. PROJECT OBJECTIVES -->
+  <h2>2. Project Objectives</h2>
+  <ol>
+    <li>Calculate an objective 0–100 priority score for each subject using exam urgency (days remaining), difficulty level (1–5), and existing study progress gap.</li>
+    <li>Classify each subject into actionable priority tiers (<em>Critical, High, Medium, Low, Completed</em>) using an explicit Decision Tree and rank them deterministically.</li>
+    <li>Generate a conflict-free daily study schedule with time slots and breaks based on the student's available study hours, plus a 5-day dynamic forecast.</li>
+    <li>Track target vs. actual study hours with persistent CSV file storage and input validation.</li>
+    <li>Deliver an interactive HTML/CSS/JS web dashboard backed by modular Python code, visual charts, and automated progress insights.</li>
+  </ol>
+
+  <!-- 3. MAIN FEATURES / MODULES -->
+  <h2>3. Main Features / Modules</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>S. No.</th>
+        <th>Module / Feature</th>
+        <th>Source File</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Subject Data &amp; OOP Store</td>
+        <td><code>modules/subject_data.py</code></td>
+        <td>Models <code>AcademicTask</code> and <code>Subject</code> with encapsulated validation and reads/writes subject records in <code>data/subjects.csv</code>.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Priority Scoring &amp; Decision Tree</td>
+        <td><code>modules/priority_scoring.py</code></td>
+        <td>Computes days left via <code>datetime</code>, calculates 50/30/20 priority score, and assigns priority levels via nested decision rules.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Subject Ranking &amp; Comparison</td>
+        <td><code>modules/subject_ranking.py</code></td>
+        <td>Ranks subjects with multi-key tie-breaking and benchmarks Weighted Ranking against EDF, Hardest-First, and Insertion Sort.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Study Schedule Generator</td>
+        <td><code>modules/study_scheduler.py</code></td>
+        <td>Allocates available hours proportionally in 15-minute increments, builds a daily timetable with breaks, and forecasts 5 days ahead.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Progress Tracking &amp; Web UI</td>
+        <td><code>modules/progress_tracker.py</code>, <code>app.py</code>, <code>frontend/</code></td>
+        <td>Tracks planned vs. actual hours, generates EL-7 insights &amp; Matplotlib charts, and serves an interactive HTML/CSS/JS web app.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. ALGORITHM / FLOWCHART / PROGRAM DESIGN -->
+  <h2>4. Algorithm / Flowchart / Program Design</h2>
+  <h3>Algorithm / Pseudocode</h3>
+  <pre>Start
+1. Load stored subject records (name, exam_date, difficulty, hours_studied, target_hours) from data/subjects.csv.
+2. Read user input: available_daily_hours (e.g., 6.0) and start_time (e.g., 09:00).
+3. For each subject in list:
+     a. Compute days_remaining = exam_date - today_date.
+     b. Compute urgency_points (0 to 50), difficulty_points (difficulty * 6), progress_gap_points (0 to 20).
+     c. total_score = min(100, urgency_points + difficulty_points + progress_gap_points).
+     d. Run Decision Tree (nested if/elif/else) to assign Critical / High / Medium / Low / Completed.
+4. Filter active subjects (days_remaining &gt;= 0) and rank by (-total_score, days_remaining, -difficulty, hours_studied).
+5. Allocate available_daily_hours proportionally to total_score (rounded to 0.25 hr) and generate time slots with 15-min breaks.
+6. Compute progress summary (completion %, remaining hours, automated insights) and render Web UI + Matplotlib charts.
+Stop</pre>
+
+  <h3>Flowchart / Program Flow Design</h3>
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 155" width="100%" height="145">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#312e81" />
+        </marker>
+      </defs>
+      <rect x="8" y="45" width="90" height="44" rx="22" fill="#1e1b4b" />
+      <text x="53" y="71" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">START / CSV</text>
+
+      <line x1="98" y1="67" x2="126" y2="67" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)" />
+      <rect x="128" y="38" width="118" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+      <text x="187" y="61" text-anchor="middle" fill="#1e1b4b" font-size="10.5" font-weight="700">1. Validate &amp; Load</text>
+      <text x="187" y="78" text-anchor="middle" fill="#475569" font-size="9.5">Subject Objects</text>
+
+      <line x1="246" y1="67" x2="274" y2="67" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)" />
+      <rect x="276" y="38" width="122" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+      <text x="337" y="61" text-anchor="middle" fill="#1e1b4b" font-size="10.5" font-weight="700">2. Score &amp; Tree</text>
+      <text x="337" y="78" text-anchor="middle" fill="#475569" font-size="9.5">50/30/20 + Level</text>
+
+      <line x1="398" y1="67" x2="426" y2="67" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)" />
+      <rect x="428" y="38" width="104" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+      <text x="480" y="61" text-anchor="middle" fill="#1e1b4b" font-size="10.5" font-weight="700">3. Rank List</text>
+      <text x="480" y="78" text-anchor="middle" fill="#475569" font-size="9.5">Multi-Key Sort</text>
+
+      <line x1="532" y1="67" x2="560" y2="67" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)" />
+      <rect x="562" y="38" width="114" height="58" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+      <text x="619" y="61" text-anchor="middle" fill="#1e1b4b" font-size="10.5" font-weight="700">4. Schedule</text>
+      <text x="619" y="78" text-anchor="middle" fill="#475569" font-size="9.5">Time Slots + UI</text>
+
+      <line x1="676" y1="67" x2="698" y2="67" stroke="#312e81" stroke-width="2" marker-end="url(#arrow)" />
+      <rect x="700" y="45" width="54" height="44" rx="22" fill="#1e1b4b" />
+      <text x="727" y="71" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">STOP</text>
+    </svg>
+  </div>
+
+  <!-- 5. PYTHON CONCEPTS USED -->
+  <h2>5. Python Concepts Used</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Python Concept</th>
+        <th>Where / How It Is Used</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Variables and Data Types</td><td>Strings (subject names, ISO dates), integers (difficulty, days remaining), floats (hours studied, target hours, priority scores), and booleans.</td></tr>
+      <tr><td>Conditional Statements</td><td>Piecewise urgency rules and nested <code>if / elif / else</code> Decision Tree in <code>priority_scoring.py</code> plus input validation guards.</td></tr>
+      <tr><td>Loops</td><td><code>for</code> loops iterating over subjects during scoring, allocation, CSV read/write, and 5-day forecast simulation; <code>while</code> loop in Insertion Sort.</td></tr>
+      <tr><td>Lists / Tuples / Sets / Dictionaries</td><td>Lists of <code>Subject</code> objects, tuple keys for multi-attribute sorting, sets for unique ID generation, and dictionaries for JSON API responses &amp; schedule blocks.</td></tr>
+      <tr><td>Functions &amp; OOP</td><td>Single-purpose modular functions across 5 files; classes <code>AcademicTask</code>, <code>Subject</code> (inheritance + encapsulation), and <code>SubjectStore</code>.</td></tr>
+      <tr><td>File Handling</td><td><code>csv.DictReader</code> and <code>csv.DictWriter</code> in <code>SubjectStore</code> to persist and reload subject data from <code>data/subjects.csv</code>.</td></tr>
+      <tr><td>Exception Handling</td><td>Custom <code>ValidationError</code> and <code>try/except</code> blocks handling malformed dates, out-of-range difficulties, negative hours, and JSON parse errors.</td></tr>
+      <tr><td>Libraries Used</td><td><code>datetime</code> (date arithmetic), <code>csv</code> &amp; <code>json</code> (storage/API), <code>http.server</code> (web backend), <code>matplotlib</code> (charts), <code>unittest</code> (automated testing).</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 6. COMPUTATIONAL FEATURE -->
+  <h2>6. Computational Feature</h2>
+  <p>
+    The core computational engine combines <strong>Weighted Priority Scoring</strong> with <strong>Proportional Time Allocation</strong>:
+  </p>
+  <ul>
+    <li><strong>Urgency Score (max 50 pts):</strong> &le;3 days &rarr; 50 pts; 4–7 days &rarr; 38 pts; 8–14 days &rarr; 25 pts; &gt;14 days &rarr; 12 pts; past exams &rarr; 0 pts.</li>
+    <li><strong>Difficulty Score (max 30 pts):</strong> <code>difficulty * 6</code> (scales linearly from 6 pts for 1/5 to 30 pts for 5/5).</li>
+    <li><strong>Progress Gap Score (max 20 pts):</strong> <code>min(1.0, (target_hours - hours_studied) / target_hours) * 20</code>. Subjects with more unfinished prep receive a higher boost.</li>
+    <li><strong>Proportional Allocation:</strong> Each active subject receives <code>(priority_score / sum_of_active_scores) * available_daily_hours</code>, rounded to 0.25-hour (15-minute) blocks with rounding drift absorbed by the top-ranked subject.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- INTEGRATED EXPERIENTIAL LEARNING ACTIVITIES 3-7 -->
+  <h2>7. <span class="el-badge">EL Activity 3</span> Problem Decomposition Workshop</h2>
+  <p>
+    During the Problem Decomposition Workshop, the overarching problem (<em>"Help a student decide what and when to study before exams"</em>) was decomposed into <strong>5 independent sub-problems</strong>, each mapped cleanly to an isolated Python module and dedicated functions:
+  </p>
+  <div class="diagram-box">
+    <svg viewBox="0 0 740 165" width="100%" height="155">
+      <rect x="235" y="8" width="270" height="34" rx="8" fill="#1e1b4b" />
+      <text x="370" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Study Planner with Exam Priority Scoring</text>
+
+      <line x1="370" y1="42" x2="370" y2="62" stroke="#4338ca" stroke-width="1.6" />
+      <line x1="72" y1="62" x2="668" y2="62" stroke="#4338ca" stroke-width="1.6" />
+
+      <g font-size="9.5" text-anchor="middle">
+        <line x1="72" y1="62" x2="72" y2="82" stroke="#4338ca" stroke-width="1.5" />
+        <rect x="10" y="82" width="124" height="68" rx="7" fill="#eef2ff" stroke="#4338ca" />
+        <text x="72" y="101" font-weight="700" fill="#1e1b4b">1. Data &amp; Storage</text>
+        <text x="72" y="117" fill="#334155">subject_data.py</text>
+        <text x="72" y="133" fill="#475569">load/save/validate</text>
+
+        <line x1="221" y1="62" x2="221" y2="82" stroke="#4338ca" stroke-width="1.5" />
+        <rect x="159" y="82" width="124" height="68" rx="7" fill="#eef2ff" stroke="#4338ca" />
+        <text x="221" y="101" font-weight="700" fill="#1e1b4b">2. Priority Scoring</text>
+        <text x="221" y="117" fill="#334155">priority_scoring.py</text>
+        <text x="221" y="133" fill="#475569">score + decision tree</text>
+
+        <line x1="370" y1="62" x2="370" y2="82" stroke="#4338ca" stroke-width="1.5" />
+        <rect x="308" y="82" width="124" height="68" rx="7" fill="#eef2ff" stroke="#4338ca" />
+        <text x="370" y="101" font-weight="700" fill="#1e1b4b">3. Subject Ranking</text>
+        <text x="370" y="117" fill="#334155">subject_ranking.py</text>
+        <text x="370" y="133" fill="#475569">sort + tie-breakers</text>
+
+        <line x1="519" y1="62" x2="519" y2="82" stroke="#4338ca" stroke-width="1.5" />
+        <rect x="457" y="82" width="124" height="68" rx="7" fill="#eef2ff" stroke="#4338ca" />
+        <text x="519" y="101" font-weight="700" fill="#1e1b4b">4. Time Scheduler</text>
+        <text x="519" y="117" fill="#334155">study_scheduler.py</text>
+        <text x="519" y="133" fill="#475569">allocate + forecast</text>
+
+        <line x1="668" y1="62" x2="668" y2="82" stroke="#4338ca" stroke-width="1.5" />
+        <rect x="606" y="82" width="124" height="68" rx="7" fill="#eef2ff" stroke="#4338ca" />
+        <text x="668" y="101" font-weight="700" fill="#1e1b4b">5. Analytics &amp; UI</text>
+        <text x="668" y="117" fill="#334155">progress_tracker.py</text>
+        <text x="668" y="133" fill="#475569">summary + charts</text>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Sub-Problem</th><th>Python Module</th><th>Isolated Python Functions / Classes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Validating &amp; persisting subject data</td><td><code>subject_data.py</code></td><td><code>AcademicTask</code>, <code>Subject</code>, <code>SubjectStore.load_subjects()</code>, <code>add_subject()</code>, <code>update_hours_studied()</code></td></tr>
+      <tr><td>Measuring urgency &amp; priority score</td><td><code>priority_scoring.py</code></td><td><code>calculate_days_remaining()</code>, <code>compute_urgency_component()</code>, <code>score_subject()</code>, <code>classify_priority_decision_tree()</code></td></tr>
+      <tr><td>Ordering subjects &amp; breaking ties</td><td><code>subject_ranking.py</code></td><td><code>rank_subjects()</code>, <code>insertion_sort_subjects()</code>, <code>compare_ranking_strategies()</code></td></tr>
+      <tr><td>Distributing daily study hours</td><td><code>study_scheduler.py</code></td><td><code>allocate_daily_hours()</code>, <code>generate_daily_schedule()</code>, <code>generate_weekly_plan()</code></td></tr>
+      <tr><td>Analyzing readiness &amp; visualizing</td><td><code>progress_tracker.py</code></td><td><code>build_progress_summary()</code>, <code>generate_data_insights()</code>, <code>export_matplotlib_chart()</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. <span class="el-badge">EL Activity 4</span> Card Sorting Activity &amp; Algorithm Comparison</h2>
+  <p>
+    Using physical/digital card sorting, all project elements were grouped into four logical cards—<strong>User Inputs</strong>, <strong>Business Logic</strong>, <strong>Persistence</strong>, and <strong>Outputs</strong>—and three competing prioritization algorithms were compared on our semester dataset:
+  </p>
+  <div class="two-col">
+    <div class="card-box">
+      <strong>Card Group A — Inputs &amp; Storage</strong>
+      <ul>
+        <li>Subject Name, Exam Date, Difficulty (1–5)</li>
+        <li>Hours Studied, Target Hours</li>
+        <li>Daily Available Hours &amp; Start Time</li>
+        <li>CSV Storage (<code>data/subjects.csv</code>)</li>
+      </ul>
+    </div>
+    <div class="card-box">
+      <strong>Card Group B — Processes &amp; Outputs</strong>
+      <ul>
+        <li>Urgency + Difficulty + Progress Scoring</li>
+        <li>Decision Tree Classification &amp; Ranking</li>
+        <li>Time-Slotted Timetable &amp; 5-Day Forecast</li>
+        <li>Completion % Summary &amp; Charts</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Algorithm / Strategy</th>
+        <th>Sample Ranking Order</th>
+        <th>Strength</th>
+        <th>Limitation / Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Weighted Multi-Factor (Chosen)</strong></td>
+        <td>1. Mathematics (97.33)<br>2. Physics (73.67)<br>3. Data Structures (63.17)<br>4. Digital Logic (41.11)<br>5. Python Prog. (39.22)</td>
+        <td>Balances deadline proximity, difficulty, and remaining study gap; elevates under-prepared Digital Logic above well-prepared Python.</td>
+        <td><strong>Selected:</strong> Produces the most realistic study distribution. Implemented via Python Timsort (<code>O(n log n)</code>) vs. manual Insertion Sort (<code>O(n&sup2;)</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Earliest-Deadline-First (EDF)</strong></td>
+        <td>1. Mathematics &rarr; 2. Physics &rarr; 3. Data Structures &rarr; 4. Python Prog. &rarr; 5. Digital Logic</td>
+        <td>Simple single-key sort on exam date.</td>
+        <td><strong>Rejected:</strong> Forces study on Python (already 88.9% prepared, difficulty 2/5) before Digital Logic (44.4% prepared, difficulty 3/5).</td>
+      </tr>
+      <tr>
+        <td><strong>Hardest-Subject-First</strong></td>
+        <td>1. Mathematics &rarr; 2. Physics &rarr; 3. Data Structures &rarr; 4. Digital Logic &rarr; 5. Python Prog.</td>
+        <td>Focuses heavily on difficult courses.</td>
+        <td><strong>Rejected:</strong> Ignores exam dates; would prioritize a 5/5 exam 30 days away over a 3/5 exam tomorrow.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>9. <span class="el-badge">EL Activity 5</span> Decision Tree Design</h2>
+  <p>
+    Inside <code>classify_priority_decision_tree()</code>, nested conditional statements evaluate <em>Days Remaining</em>, <em>Difficulty</em>, and <em>Completion Ratio</em> to assign a clear action level:
+  </p>
+  <div class="diagram-box">
+    <svg viewBox="0 0 740 210" width="100%" height="195">
+      <rect x="260" y="6" width="220" height="30" rx="6" fill="#1e1b4b" />
+      <text x="370" y="25" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">Check Days Remaining (d)</text>
+
+      <line x1="370" y1="36" x2="370" y2="52" stroke="#4338ca" stroke-width="1.5" />
+      <line x1="75" y1="52" x2="665" y2="52" stroke="#4338ca" stroke-width="1.5" />
+
+      <!-- Branch 1 -->
+      <line x1="75" y1="52" x2="75" y2="70" stroke="#4338ca" />
+      <rect x="15" y="70" width="120" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" />
+      <text x="75" y="90" text-anchor="middle" font-size="9.5" font-weight="700">d &lt; 0</text>
+      <line x1="75" y1="102" x2="75" y2="122" stroke="#64748b" />
+      <rect x="22" y="122" width="106" height="28" rx="14" fill="#e2e8f0" />
+      <text x="75" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Completed</text>
+
+      <!-- Branch 2 -->
+      <line x1="220" y1="52" x2="220" y2="70" stroke="#4338ca" />
+      <rect x="155" y="70" width="130" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" />
+      <text x="220" y="90" text-anchor="middle" font-size="9.5" font-weight="700">0 &le; d &le; 3</text>
+      <line x1="220" y1="102" x2="220" y2="120" stroke="#dc2626" />
+      <rect x="150" y="120" width="140" height="34" rx="6" fill="#fff" stroke="#dc2626" />
+      <text x="220" y="135" text-anchor="middle" font-size="8.8">Diff&ge;4 or Prep&lt;75%?</text>
+      <text x="220" y="148" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">Yes: Critical | No: High</text>
+
+      <!-- Branch 3 -->
+      <line x1="370" y1="52" x2="370" y2="70" stroke="#4338ca" />
+      <rect x="305" y="70" width="130" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" />
+      <text x="370" y="90" text-anchor="middle" font-size="9.5" font-weight="700">4 &le; d &le; 7</text>
+      <line x1="370" y1="102" x2="370" y2="120" stroke="#ea580c" />
+      <rect x="298" y="120" width="144" height="48" rx="6" fill="#fff" stroke="#ea580c" />
+      <text x="370" y="135" text-anchor="middle" font-size="8.5">Diff&ge;4 &amp; Prep&lt;50% &rarr; Critical</text>
+      <text x="370" y="149" text-anchor="middle" font-size="8.5">Score&ge;60 or Diff&ge;3 &rarr; High</text>
+      <text x="370" y="162" text-anchor="middle" font-size="8.5">Else &rarr; Medium</text>
+
+      <!-- Branch 4 -->
+      <line x1="520" y1="52" x2="520" y2="70" stroke="#4338ca" />
+      <rect x="455" y="70" width="130" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" />
+      <text x="520" y="90" text-anchor="middle" font-size="9.5" font-weight="700">8 &le; d &le; 14</text>
+      <line x1="520" y1="102" x2="520" y2="120" stroke="#2563eb" />
+      <rect x="452" y="120" width="136" height="34" rx="6" fill="#fff" stroke="#2563eb" />
+      <text x="520" y="135" text-anchor="middle" font-size="8.6">Diff&ge;4 &amp; Prep&lt;40%?</text>
+      <text x="520" y="148" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2563eb">Yes: High | No: Medium</text>
+
+      <!-- Branch 5 -->
+      <line x1="665" y1="52" x2="665" y2="70" stroke="#4338ca" />
+      <rect x="605" y="70" width="120" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" />
+      <text x="665" y="90" text-anchor="middle" font-size="9.5" font-weight="700">d &gt; 14</text>
+      <line x1="665" y1="102" x2="665" y2="120" stroke="#16a34a" />
+      <rect x="598" y="120" width="134" height="34" rx="6" fill="#fff" stroke="#16a34a" />
+      <text x="665" y="135" text-anchor="middle" font-size="8.6">Diff=5 &amp; Prep&lt;25%?</text>
+      <text x="665" y="148" text-anchor="middle" font-size="8.8" font-weight="700" fill="#16a34a">Yes: Medium | No: Low</text>
+    </svg>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>10. <span class="el-badge">EL Activity 6</span> Object Modeling with Paper Cards</h2>
+  <p>
+    Domain entities were modeled using Class-Responsibility-Collaboration (CRC) paper cards demonstrating <strong>Encapsulation</strong> (protected attributes with <code>@property</code> validation) and <strong>Inheritance</strong> (<code>Subject</code> extending <code>AcademicTask</code>):
+  </p>
+  <div class="two-col">
+    <div class="card-box">
+      <strong>Card 1: <code>AcademicTask</code> (Base Class)</strong>
+      <ul>
+        <li><strong>Protected Attributes:</strong> <code>_name</code>, <code>_exam_date</code>, <code>_difficulty</code>, <code>_hours_studied</code></li>
+        <li><strong>Encapsulation:</strong> Property getters/setters validate non-empty name, ISO <code>YYYY-MM-DD</code> date, difficulty 1–5, and hours &ge; 0.</li>
+        <li><strong>Methods:</strong> <code>get_exam_date_obj()</code>, <code>summary_label()</code></li>
+      </ul>
+    </div>
+    <div class="card-box">
+      <strong>Card 2: <code>Subject(AcademicTask)</code> (Subclass)</strong>
+      <ul>
+        <li><strong>Inherits:</strong> All validated fields from <code>AcademicTask</code> via <code>super().__init__()</code>.</li>
+        <li><strong>Added Attributes:</strong> <code>subject_id</code>, <code>_target_hours</code>, <code>planned_hours</code>, <code>priority_score</code>, <code>priority_level</code>, <code>decision_reason</code></li>
+        <li><strong>Methods:</strong> <code>remaining_target_hours()</code>, overridden <code>summary_label()</code>, <code>to_dict()</code>, <code>from_dict()</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-box" style="margin-top: 10px;">
+    <strong>Card 3: <code>SubjectStore</code> (Persistence Manager)</strong> — Collaborates with <code>Subject</code> to serialize/deserialize objects to <code>data/subjects.csv</code> via <code>load_subjects()</code>, <code>save_subjects()</code>, <code>add_subject()</code>, <code>delete_subject()</code>, and <code>update_hours_studied()</code>.
+  </div>
+
+  <h2>11. <span class="el-badge">EL Activity 7</span> Data Interpretation Challenge</h2>
+  <p>
+    Running the Study Planner on a realistic 5-subject semester dataset (6.0 available daily hours, reference date 2026-11-27) produced the following summary table and visual charts:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Subject</th>
+        <th>Days Left</th>
+        <th>Difficulty</th>
+        <th>Studied / Target</th>
+        <th>Completion %</th>
+        <th>Priority Score</th>
+        <th>Level</th>
+        <th>Today Planned</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>#1</td><td>Mathematics</td><td>3</td><td>5/5</td><td>2.0 / 15.0 h</td><td>13.3%</td><td><strong>97.33</strong></td><td>Critical</td><td>1.75 h</td></tr>
+      <tr><td>#2</td><td>Physics</td><td>6</td><td>4/5</td><td>5.0 / 12.0 h</td><td>41.7%</td><td><strong>73.67</strong></td><td>Critical</td><td>1.50 h</td></tr>
+      <tr><td>#3</td><td>Data Structures</td><td>8</td><td>4/5</td><td>3.5 / 12.0 h</td><td>29.2%</td><td><strong>63.17</strong></td><td>High</td><td>1.25 h</td></tr>
+      <tr><td>#4</td><td>Digital Logic</td><td>17</td><td>3/5</td><td>4.0 / 9.0 h</td><td>44.4%</td><td><strong>41.11</strong></td><td>Low</td><td>0.75 h</td></tr>
+      <tr><td>#5</td><td>Python Programming</td><td>13</td><td>2/5</td><td>8.0 / 9.0 h</td><td>88.9%</td><td><strong>39.22</strong></td><td>Medium</td><td>0.75 h</td></tr>
+    </tbody>
+  </table>
+
+  <div class="screenshot-box">
+    <img src="images/progress_chart.png" alt="Matplotlib Priority Score and Study Progress Chart" />
+    <div class="caption">Figure 1: Matplotlib output generated by modules/progress_tracker.py comparing Exam Priority Scores and Target vs. Actual Studied Hours.</div>
+  </div>
+
+  <h3>Observed Data Patterns &amp; Key Insights</h3>
+  <ul>
+    <li><strong>Immediate Risk Concentration:</strong> Mathematics (97.33/100) and Physics (73.67/100) together capture <strong>54.2% (3.25 out of 6.0 hours)</strong> of today's study budget because both have exams within 6 days and difficulty &ge; 4/5.</li>
+    <li><strong>High-Difficulty Progress Gap:</strong> Mathematics (13.3%), Data Structures (29.2%), and Physics (41.7%) are all below 50% target completion, triggering high-difficulty gap alerts.</li>
+    <li><strong>Smart Deprioritization of Ready Subjects:</strong> Python Programming is 88.9% complete and difficulty 2/5, so even though its exam is 4 days earlier than Digital Logic, it receives a lower score (39.22 vs. 41.11) and only 0.75h maintenance time.</li>
+    <li><strong>Overall Readiness:</strong> Across 57.0 total target hours, 22.5 hours are completed (<strong>39.5% overall readiness</strong>).</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- 12. IMPORTANT OUTPUTS / SCREENSHOTS -->
+  <h2>12. Important Outputs / Screenshots</h2>
+  <div class="screenshot-box">
+    <img src="images/screenshot_planner.png" alt="Study Planner Main Dashboard" />
+    <div class="caption">Screenshot 1: Main Web Dashboard showing KPI cards, Add Subject form, Exam Priority Ranking, and Daily Study Schedule.</div>
+  </div>
+  <div class="screenshot-box">
+    <img src="images/screenshot_progress.png" alt="Progress and Insights Tab" />
+    <div class="caption">Screenshot 2: Tab 2 (Progress &amp; Insights) displaying interactive SVG comparison charts, automated EL-7 insights, and readiness status.</div>
+  </div>
+  <div class="screenshot-box">
+    <img src="images/screenshot_logic.png" alt="Algorithms and Decision Tree Tab" />
+    <div class="caption">Screenshot 3: Tab 3 (Algorithms &amp; Decision Tree) showing EL-4 strategy comparison (Weighted vs EDF vs Hardest-First) and EL-5 Decision Rules.</div>
+  </div>
+
+  <!-- 13. TESTING -->
+  <h2>13. Testing</h2>
+  <p>Automated unit and integration tests in <code>tests/test_study_planner.py</code> (executed via <code>python -m unittest discover -s tests -v</code> — all 6 tests passed in 0.007s):</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Test</th>
+        <th>Input</th>
+        <th>Expected Output</th>
+        <th>Actual Output</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 (Normal)</td>
+        <td>Mathematics (3d, diff 5/5, 2h) vs Python (13d, diff 2/5, 8h)</td>
+        <td>Mathematics ranked #1 as Critical with higher score than Python</td>
+        <td>Mathematics #1, Critical, higher score verified</td>
+        <td><strong>Pass</strong></td>
+      </tr>
+      <tr>
+        <td>2 (Boundary)</td>
+        <td>Exam today (0 days left) and <code>available_hours = 0.0</code></td>
+        <td><code>days_remaining == 0</code>, Critical level, 0.0h allocated without division error</td>
+        <td>0 days left, Critical, 0.0h allocated safely</td>
+        <td><strong>Pass</strong></td>
+      </tr>
+      <tr>
+        <td>3 (Boundary)</td>
+        <td>Past exam date (<code>2026-11-20</code> vs <code>2026-11-27</code>)</td>
+        <td>Priority level <code>Completed</code> and score <code>0.0</code></td>
+        <td>Completed, score <code>0.0</code></td>
+        <td><strong>Pass</strong></td>
+      </tr>
+      <tr>
+        <td>4 (Invalid Input)</td>
+        <td>Bad date <code>"30-11-2026"</code>, difficulty <code>6</code>, negative hours <code>-2.0</code></td>
+        <td>Raises custom <code>ValidationError</code> for each invalid field</td>
+        <td>All three raised <code>ValidationError</code></td>
+        <td><strong>Pass</strong></td>
+      </tr>
+      <tr>
+        <td>5 (Normal)</td>
+        <td>2 active subjects with <code>available_hours = 6.0</code>, start <code>09:00</code></td>
+        <td>Total scheduled hours sum to exact <code>6.0</code> starting at <code>09:00</code></td>
+        <td>Sum = <code>6.0h</code>, first block starts <code>09:00</code></td>
+        <td><strong>Pass</strong></td>
+      </tr>
+      <tr>
+        <td>6 (Integration)</td>
+        <td><code>SubjectStore</code> CSV add + <code>+2.0h</code> log + summary + Insertion Sort check</td>
+        <td>Persists <code>5.0h</code> in CSV, inherits <code>AcademicTask</code>, matches Timsort order</td>
+        <td>All assertions passed</td>
+        <td><strong>Pass</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 14. TEAM MEMBER CONTRIBUTIONS -->
+  <h2>14. Team Member Contributions</h2>
+  <table>
+    <thead>
+      <tr><th>Student Name</th><th>Enrollment No.</th><th>Assigned Module &amp; Contribution</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>[Student Name 1]</td><td>[Enrollment No. 1]</td><td><strong>Module 1 (<code>subject_data.py</code>) &amp; EL-6:</strong> Designed <code>AcademicTask</code> / <code>Subject</code> OOP classes, input validation, exception handling, and CSV persistence.</td></tr>
+      <tr><td>[Student Name 2]</td><td>[Enrollment No. 2]</td><td><strong>Module 2 (<code>priority_scoring.py</code>) &amp; EL-5:</strong> Implemented <code>datetime</code> urgency logic, 50/30/20 scoring formula, and nested Decision Tree classifier.</td></tr>
+      <tr><td>[Student Name 3]</td><td>[Enrollment No. 3]</td><td><strong>Module 3 (<code>subject_ranking.py</code>) &amp; EL-4:</strong> Built multi-key ranking, manual Insertion Sort, and strategy comparison (Weighted vs EDF vs Hardest-First).</td></tr>
+      <tr><td>[Student Name 4]</td><td>[Enrollment No. 4]</td><td><strong>Module 4 (<code>study_scheduler.py</code>) &amp; EL-3:</strong> Built proportional 0.25h study hour allocator, break-aware daily timetable, and 5-day dynamic forecast.</td></tr>
+      <tr><td>[Student Name 5]</td><td>[Enrollment No. 5]</td><td><strong>Module 5 (<code>progress_tracker.py</code>, <code>app.py</code>, <code>frontend/</code>) &amp; EL-7:</strong> Implemented progress metrics, Matplotlib charts, REST server, HTML/CSS/JS UI, and testing.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 15. CHALLENGES FACED AND LEARNING -->
+  <h2>15. Challenges Faced and Learning</h2>
+  <ul>
+    <li><strong>Rounding Drift in Time Allocation:</strong> Dividing daily study hours proportionally and rounding to 15-minute increments initially caused the sum of blocks to equal 5.75h or 6.25h instead of 6.0h. <em>Solution:</em> Added drift correction on the highest-priority active subject so total allocated hours always match the student's exact budget.</li>
+    <li><strong>Balancing Urgency vs. Over-Prepared Subjects:</strong> Pure Earliest-Deadline-First over-allocated easy, nearly finished subjects. <em>Solution:</em> Combined urgency (50%), difficulty (30%), and remaining progress gap (20%) with a nested Decision Tree.</li>
+    <li><strong>Key Learning:</strong> Applying modular Python design, OOP encapsulation/inheritance, automated unit testing, and connecting a Python backend to an interactive HTML/CSS/JS frontend.</li>
+  </ul>
+
+  <!-- 16. CONCLUSION AND FUTURE IMPROVEMENTS -->
+  <h2>16. Conclusion and Future Improvements</h2>
+  <p>
+    The <strong>Study Planner with Exam Priority Scoring</strong> successfully fulfills every Milestone 1 and Milestone 2 objective. It transforms raw exam dates, difficulties, and study logs into clear priority scores, justified rankings, actionable daily timetables, and data-driven progress insights inside a clean web application.
+  </p>
+  <p><strong>Future Improvements:</strong></p>
+  <ul>
+    <li>Browser notifications / email reminders for upcoming Critical study blocks.</li>
+    <li>Topic-level syllabus checklists inside each subject and Pomodoro focus timer integration.</li>
+  </ul>
+
+  <!-- 17. REFERENCES / ACKNOWLEDGEMENTS -->
+  <h2>17. References / Acknowledgements</h2>
+  <ol>
+    <li>Python 3 Standard Library Documentation (<code>datetime</code>, <code>csv</code>, <code>http.server</code>, <code>unittest</code>): https://docs.python.org/3/</li>
+    <li>Matplotlib Documentation for Bar and Subplots Visualization: https://matplotlib.org/stable/</li>
+    <li>Bennett University 2026CSAE100 Course Guidelines, Milestone 1 Proposal, and EL Activity Integration Rubric.</li>
+  </ol>
+
+  <div class="declaration">
+    <strong>Declaration:</strong> We confirm that we understand the submitted project and have acknowledged the external resources used during development.
+  </div>
+</body>
+</html>
