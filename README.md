@@ -41,14 +41,14 @@ How to Run
  1. Start the Web Application (Recommended)
 ```bash
 python app.py
-```
+
 Then open **http://127.0.0.1:8000** in any web browser.  
 *(Uses Python's built-in standard library `http.server`, `csv`, `json`, and `datetime` — zero extra setup required to launch the website.)*
 
 2. Run Terminal Summary + Export Matplotlib Chart
 ```bash
 python app.py --cli --hours 6.0
-```
+
 
 3. Run Automated Tests
 ```bash
@@ -58,8 +58,8 @@ python -m unittest discover -s tests -v
 ---
 
 Integrated Experiential Learning Activities (EL 3–7)
-Activity 3 (Problem Decomposition):** 5 isolated modules with single-responsibility Python functions.
-Activity 4 (Card Sorting & Algorithm Comparison):** Live comparison of Weighted Multi-Factor Ranking vs. Earliest-Deadline-First (EDF) vs. Hardest-First (`modules/subject_ranking.py`).
-Activity 5 (Decision Tree Design):** Nested `if/elif/else` priority classification (`Critical`, `High`, `Medium`, `Low`, `Completed`) with reasoning (`modules/priority_scoring.py`).
-Activity 6 (Object Modeling):** Encapsulation (`_attr` + `@property` validation) and Inheritance (`Subject(AcademicTask)`) (`modules/subject_data.py`).
-Activity 7 (Data Interpretation):** Summary metrics, automated risk insights, SVG charts, and Matplotlib PNG export (`modules/progress_tracker.py`).
+Activity 3 (Problem Decomposition):  5 isolated modules with single-responsibility Python functions.
+Activity 4 (Card Sorting & Algorithm Comparison):  Live comparison of Weighted Multi-Factor Ranking vs. Earliest-Deadline-First (EDF) vs. Hardest-First (`modules/subject_ranking.py`).
+Activity 5 (Decision Tree Design):  Nested `if/elif/else` priority classification (`Critical`, `High`, `Medium`, `Low`, `Completed`) with reasoning (`modules/priority_scoring.py`).
+Activity 6 (Object Modeling):  Encapsulation (`_attr` + `@property` validation) and Inheritance (`Subject(AcademicTask)`) (`modules/subject_data.py`).
+Activity 7 (Data Interpretation): Summary metrics, automated risk insights, SVG charts, and Matplotlib PNG export (`modules/progress_tracker.py`).
