@@ -1,16 +1,13 @@
+Study Planner with Exam Priority Scoring
 
- Study Planner with Exam Priority Scoring
+Course: Computational Thinking and Programming (2026CSAE100)
+Institution: Bennett University — School of Computer Science Engineering and Technology
+Academic Year: 2026–27
 
-Course: Computational Thinking and Programming (`2026CSAE100`)  
-Institution: Bennett University — School of Computer Science Engineering and Technology  
-Academic Year:*2026–27
+A modular Python + HTML/CSS/JS web application that helps students prioritize upcoming exams using a weighted multi-factor scoring formula (Exam Urgency + Subject Difficulty + Study Progress Gap), classifies urgency via an explicit Decision Tree, ranks subjects with deterministic tie-breaking, generates a time-slotted daily & 5-day study schedule, and tracks planned vs. actual study progress with visual analytics.
 
-A modular Python + HTML/CSS/JS web application that helps students prioritize upcoming exams using a weighted multi-factor scoring formula (**Exam Urgency + Subject Difficulty + Study Progress Gap**), classifies urgency via an explicit **Decision Tree**, ranks subjects with deterministic tie-breaking, generates a **time-slotted daily & 5-day study schedule**, and tracks planned vs. actual study progress with visual analytics.
-
----
- Project Structure (Divided Across 5 Team Members)
-
-```text
+Project Structure (Divided Across 5 Team Members)
+text
 study_planner_project/
 ├── app.py                        # Python HTTP web server, JSON API & CLI runner (Member 5)
 ├── modules/
@@ -33,33 +30,24 @@ study_planner_project/
     ├── Milestone2_Project_Report.pdf  # Complete Bennett University Milestone 2 report (with EL 3-7)
     ├── Milestone2_Project_Report.md   # Markdown version of the report
     └── images/                        # Real app screenshots & Matplotlib chart
-```
-
----
-
 How to Run
- 1. Start the Web Application (Recommended)
-```bash
+1. Start the Web Application (Recommended)
+bash
 python app.py
 
-Then open **http://127.0.0.1:8000** in any web browser.  
-*(Uses Python's built-in standard library `http.server`, `csv`, `json`, and `datetime` — zero extra setup required to launch the website.)*
+Then open http://127.0.0.1:8000 in any web browser.
+(Uses Python's built-in standard library http.server, csv, json, and datetime — zero extra setup required to launch the website.)
 
 2. Run Terminal Summary + Export Matplotlib Chart
-```bash
+bash
 python app.py --cli --hours 6.0
-
-
 3. Run Automated Tests
-```bash
+bash
 python -m unittest discover -s tests -v
-```
-
----
-
 Integrated Experiential Learning Activities (EL 3–7)
-Activity 3 (Problem Decomposition):  5 isolated modules with single-responsibility Python functions.
-Activity 4 (Card Sorting & Algorithm Comparison):  Live comparison of Weighted Multi-Factor Ranking vs. Earliest-Deadline-First (EDF) vs. Hardest-First (`modules/subject_ranking.py`).
-Activity 5 (Decision Tree Design):  Nested `if/elif/else` priority classification (`Critical`, `High`, `Medium`, `Low`, `Completed`) with reasoning (`modules/priority_scoring.py`).
-Activity 6 (Object Modeling):  Encapsulation (`_attr` + `@property` validation) and Inheritance (`Subject(AcademicTask)`) (`modules/subject_data.py`).
-Activity 7 (Data Interpretation): Summary metrics, automated risk insights, SVG charts, and Matplotlib PNG export (`modules/progress_tracker.py`).
+Activity 3 (Problem Decomposition): 5 isolated modules with single-responsibility Python functions.
+Activity 4 (Card Sorting & Algorithm Comparison): Live comparison of Weighted Multi-Factor Ranking vs. Earliest-Deadline-First (EDF) vs. Hardest-First (modules/subject_ranking.py).
+Activity 5 (Decision Tree Design): Nested if/elif/else priority classification (Critical, High, Medium, Low, Completed) with reasoning (modules/priority_scoring.py).
+Activity 6 (Object Modeling): Encapsulation (_attr + @property validation) and Inheritance (Subject(AcademicTask)) (modules/subject_data.py).
+Activity 7 (Data Interpretation): Summary metrics, automated risk insights, SVG charts, and Matplotlib PNG export (modules/progress_tracker.py
+ 
